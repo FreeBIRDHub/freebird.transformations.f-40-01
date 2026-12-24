@@ -1,0 +1,245 @@
+ROUTINE_ID,DOCUMENT_URL,ROUTINE_TYPE,MAINTENANCE_AGENCY_ID,NAME,CODE,DESCRIPTION,ALGORITHM,ANNEX,VALID_FROM,VALID_TO
+R_F_40.01,,GEN,FREEBIRD,R_F_40.01,R_F_40.01,Generating F_40.01 - Scope of the group: “entity-by-entity”,"Update TableCube
+set
+ENTTY_CD = ENTTY_CD,
+PRTY_CD_TYP = PRTY_CD_TYP,
+OTHR_PRTY_CD  = OTHR_PRTY_CD ,
+NM_ENTTY = NM_ENTTY,
+DT_ENTRY = DT_ENTRY,
+SHR_CPTL = SHR_CPTL,
+EQTY = EQTY,
+TTL_ASSTS = TTL_ASSTS,
+PRFT_LSS = PRFT_LSS,
+CNTRY_CD = CNTRY_CD,
+INSTTTNL_SCTR = INSTTTNL_SCTR,
+ECNMC_ACTVTY_V2 = ECNMC_ACTVTY_V2,
+ACCMLTD_EQT_INTRST = ACCMLTD_EQT_INTRST,
+VTNG_RGHT = VTNG_RGHT,
+ENTTY_RL_TYP = ENTTY_RL_TYP,
+ACCNTNG_TRTMNT_IFRS = ACCNTNG_TRTMNT_IFRS,
+ACCNTNG_TRTMNT_CRR = ACCNTNG_TRTMNT_CRR,
+CRRYNG_AMNT = CRRYNG_AMNT,
+ACQSTN_CST = ACQSTN_CST,
+GDWLL_INVST = GDWLL_INVST,
+FV_INVSTMNTS_PBLSHD_PRC_QTTNS = FV_INVSTMNTS_PBLSHD_PRC_QTTNS;",,2026-03-01,9999-12-31
+R_F_40.01_ALL,,GEN,FREEBIRD,R_F_40.01_ALL,R_F_40.01_ALL,Generating common rules for F_40.01 - Scope of the group: “entity-by-entity”,"Select *
+where
+FNRP_RPRTNG_SCHM in 
+(
+FNRP_RPRTNG_SCHM_1, 
+FNRP_RPRTNG_SCHM_2
+);",,2026-03-01,9999-12-31
+R_F_40.01_C0011,,GEN,FREEBIRD,R_F_40.01_C0011,R_F_40.01_C0011,Generating F_40.01 - Code,"Update DataPointCube
+set
+ENTTY_CD
+case
+when
+LEI < > null 
+LEI
+else 
+OTHR_PRTY_CD;",,2026-03-01,9999-12-31
+R_F_40.01_C0015,,GEN,FREEBIRD,R_F_40.01_C0015,R_F_40.01_C0015,Generating F_40.01 - Type of code,"Update DataPointCube
+set
+PRTY_CD_TYP =
+case
+when
+LEI < > null
+PRTY_CD_TYP_1
+else 
+PRTY_CD_TYP_3;",,2026-03-01,9999-12-31
+R_F_40.01_C0025,,GEN,FREEBIRD,R_F_40.01_C0025,R_F_40.01_C0025,Generating F_40.01 - National code,"Update DataPointCube
+set
+NTNL_CD = 
+case
+when
+LEI < > null
+OTHR_PRTY_CD  --Source cube OTHR_PRTY_ID_EIL
+else
+null;",,2026-03-01,9999-12-31
+R_F_40.01_C0031,,GEN,FREEBIRD,R_F_40.01_C0031,R_F_40.01_C0031,Generating F_40.01 - Entity name,"Update DataPointCube
+set
+NM_ENTTY  = NM_ENTTY;  -- Source cube PRTY_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0040,,GEN,FREEBIRD,R_F_40.01_C0040,R_F_40.01_C0040,Generating F_40.01 - Entry date,"Update DataPointCube
+set
+DT_ENTRY = DT_ENTRY; -- Source cube SBSDRY_JNT_VNTR_ASSCT_OTHR_ORGNSTN_ASSGNMNT_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0050,,GEN,FREEBIRD,R_F_40.01_C0050,R_F_40.01_C0050,Generating F_40.01 - Share capital of investee,"Update DataPointCube
+set
+SHR_CPTL  =  SHR_CPTL; -- Source cube ENTTY_RL_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0060,,GEN,FREEBIRD,R_F_40.01_C0060,R_F_40.01_C0060,Generating F_40.01 - Equity of Investee,"Update DataPointCube
+set
+EQTY   =  EQTY;  -- Source cube ENTTY_RL_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0070,,GEN,FREEBIRD,R_F_40.01_C0070,R_F_40.01_C0070,Generating F_40.01 - Total assets of Investee,"Update DataPointCube
+set
+TTL_ASSTS  =  TTL_ASSTS;  -- Source cube ENTTY_RL_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0080,,GEN,FREEBIRD,R_F_40.01_C0080,R_F_40.01_C0080,Generating F_40.01 - Profit (loss) of Investee,"Update DataPointCube
+set
+PRFT_LSS  =  PRFT_LSS;  -- Source cube ENTTY_RL_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0090,,GEN,FREEBIRD,R_F_40.01_C0090,R_F_40.01_C0090,Generating F_40.01 - Residence of investee,"Update DataPointCube
+set
+CNTRY_CD=CNTRY_CD;  -- Source cube PRTY_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0095,,GEN,FREEBIRD,R_F_40.01_C0095,R_F_40.01_C0095,Generating F_40.01 - Sector of investee,"Update DataPointCube
+set
+INSTTTNL_SCTR =
+case
+when
+(INSTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2)
+or
+MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1)
+INSTTTNL_SCTR_S1_MDB
+case
+when
+ INSTTNL_SCTR in (INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2)
+INSTTTNL_SCTR_S12
+case 
+when
+INSTTNL_SCTR = INSTTTNL_SCTR_S11 
+INSTTTNL_SCTR_S11;",,2026-03-01,9999-12-31
+R_F_40.01_C0100,,GEN,FREEBIRD,R_F_40.01_C0100,R_F_40.01_C0100,Generating F_40.01 - NACE code,"Update DataPointCube
+set
+ECNMC_ACTVTY_V2
+case
+when
+INSTTNL_SCTR = INSTTTNL_SCTR_S11
+ECNMC_ACTVTY_V2 at First level of Aggregation (by ‘section’). See ""NACE_code_F_40.01"" Annex for details
+case
+when
+(INSTTNL_SCTR in (INSTTTNL_SCTR_S122_A_1, INSTTTNL_SCTR_S122_A_2, INSTTTNL_SCTR_S124, INSTTTNL_SCTR_S128, INSTTTNL_SCTR_S129, INSTTTNL_SCTR_S123, INSTTTNL_SCTR_S127, INSTTTNL_SCTR_S125_I, INSTTTNL_SCTR_S125_C, INSTTTNL_SCTR_S125_A, INSTTTNL_SCTR_S125_E, INSTTTNL_SCTR_S125_D, INSTTTNL_SCTR_S125_B, INSTTTNL_SCTR_S125_W, INSTTTNL_SCTR_S122_B1, INSTTTNL_SCTR_S122_B2)
+or
+MLTLTRL_DVLPMNT_BNK_INDCTR = MLTLTRL_DVLPMNT_BNK_INDCTR_1)
+ECNMC_ACTVTY_V2 at Second level of Aggregation (by ‘division’). See ""NACE_code_F_40.01"" Annex for details;",,2026-03-01,9999-12-31
+R_F_40.01_C0110,,GEN,FREEBIRD,R_F_40.01_C0110,R_F_40.01_C0110,Generating F_40.01 - Accumulated equity interest (%),"Update DataPointCube
+set
+ACCMLTD_EQT_INTRST  =  ACCMLTD_EQT_INTRST; -- Source cube SBSDRY_JNT_VNTR_ASSCT_OTHR_ORGNSTN_ASSGNMNT_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0120,,GEN,FREEBIRD,R_F_40.01_C0120,R_F_40.01_C0120,Generating F_40.01 - Voting rights (%),"Update DataPointCube
+set
+VTNG_RGHT=  VTNG_RGHT; -- Source cube SBSDRY_JNT_VNTR_ASSCT_OTHR_ORGNSTN_ASSGNMNT_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0130,,GEN,FREEBIRD,R_F_40.01_C0130,R_F_40.01_C0130,Generating F_40.01 - Group structure (relationship),"Update DataPointCube
+set
+ENTTY_RL_TYP =
+case
+when
+ENTTY_RL_TYP in (ENTTY_RL_TYP_43, ENTTY_RL_TYP_42) -- Cube ENTTY_RL_EIL
+ENTTY_RL_TYP_57 --Parent or entity with joint control of the reporting institution
+case
+when
+ENTTY_RL_TYP = ENTTY_RL_TYP_30
+ENTTY_RL_TYP_30
+case
+when
+ENTTY_RL_TYP = ENTTY_RL_TYP_31
+ENTTY_RL_TYP_31
+case
+when
+ENTTY_RL_TYP = ENTTY_RL_TYP_32
+ENTTY_RL_TYP_32;",,2026-03-01,9999-12-31
+R_F_40.01_C0140,,GEN,FREEBIRD,R_F_40.01_C0140,R_F_40.01_C0140,Generating F_40.01 - Accounting treatment (IFRS Group),"Update DataPointCube
+set
+ACCNTNG_TRTMNT_IFRS = ACCNTNG_TRTMNT_IFRS; -- Source cube SBSDRY_JNT_VNTR_ASSCT_OTHR_ORGNSTN_ASSGNMNT_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0150,,GEN,FREEBIRD,R_F_40.01_C0150,R_F_40.01_C0150,Generating F_40.01 - Accounting treatment (CRR Group),"Update DataPointCube
+set
+ACCNTNG_TRTMNT_CRR = ACCNTNG_TRTMNT_CRR;  -- Source cube SBSDRY_JNT_VNTR_ASSCT_OTHR_ORGNSTN_ASSGNMNT_EIL",,2026-03-01,9999-12-31
+R_F_40.01_C0160,,GEN,FREEBIRD,R_F_40.01_C0160,R_F_40.01_C0160,Generating F_40.01 - Carrying amount,"Update DataPointCube
+set
+CRRYNG_AMNT = CRRYNG_AMNT 
+where
+ CRRYNG_AMNT > 0;",,2026-03-01,9999-12-31
+R_F_40.01_C0170,,GEN,FREEBIRD,R_F_40.01_C0170,R_F_40.01_C0170,Generating F_40.01 - Acquisition cost,"Update DataPointCube
+set
+ACQSTN_CST = ACQSTN_CST
+where
+ACQSTN_CST > 0;",,2026-03-01,9999-12-31
+R_F_40.01_C0180,,GEN,FREEBIRD,R_F_40.01_C0180,R_F_40.01_C0180,Generating F_40.01 - Goodwill link to Investee,"Update DataPointCube
+set
+GDWLL_INVST =GDWLL_INVST
+where
+GDWLL_INVST >0;",,2026-03-01,9999-12-31
+R_F_40.01_C0190,,GEN,FREEBIRD,R_F_40.01_C0190,R_F_40.01_C0190,Generating F_40.01 - Fair value of investments for which there are published price quotations,"Update DataPointCube
+set
+FV_INVSTMNTS_PBLSHD_PRC_QTTNS = FV_INVSTMNTS_PBLSHD_PRC_QTTNS
+where
+FV_INVSTMNTS_PBLSHD_PRC_QTTNS > 0;",,2026-03-01,9999-12-31
+R_F_40.01_R****,,GEN,FREEBIRD,R_F_40.01_R****,R_F_40.01_R****,Generating open row rules for F_40.01 - Scope of the group: “entity-by-entity”,"Select *
+where -- The condition applies to a select distinct of the PRTY_ID in the source cube PRTY_EIL
+ULTMT_PRNT_UNDRT_PRTY_ID = RPRTNG_AGNT_ID  
+or
+ULTMT_PRNT_UNDRT_PRTY_ID is the same as RPRTNG_AGNT_ID;",,2026-03-01,9999-12-31
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_ENTTY_RL__SHR_CPTL,,GEN,FREEBIRD,Populate Share capital (SHR_CPTL) for the F_40_01_ENTTY_RL slice in report F 40.01,SHR_CPTL,Populate Share capital (SHR_CPTL) for the F_40_01_ENTTY_RL slice in report F 40.01,"	@lineage(dependencies={""ENTTY_RL.SHR_CPTL""})
+	def SHR_CPTL(self):
+		return self.ENTTY_RL.SHR_CPTL
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_ENTTY_RL__EQTY,,GEN,FREEBIRD,Populate Equity (EQTY) for the F_40_01_ENTTY_RL slice in report F 40.01,EQTY,Populate Equity (EQTY) for the F_40_01_ENTTY_RL slice in report F 40.01,"	@lineage(dependencies={""ENTTY_RL.EQTY""})
+	def EQTY(self):
+		return self.ENTTY_RL.EQTY
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_ENTTY_RL__TTL_ASSTS,,GEN,FREEBIRD,Populate Total assets (TTL_ASSTS) for the F_40_01_ENTTY_RL slice in report F 40.01,TTL_ASSTS,Populate Total assets (TTL_ASSTS) for the F_40_01_ENTTY_RL slice in report F 40.01,"	@lineage(dependencies={""ENTTY_RL.TTL_ASSTS""})
+	def TTL_ASSTS(self):
+		return self.ENTTY_RL.TTL_ASSTS
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_ENTTY_RL__PRFT_LSS,,GEN,FREEBIRD,Populate Profit (loss) (PRFT_LSS) for the F_40_01_ENTTY_RL slice in report F 40.01,PRFT_LSS,Populate Profit (loss) (PRFT_LSS) for the F_40_01_ENTTY_RL slice in report F 40.01,"	@lineage(dependencies={""ENTTY_RL.PRFT_LSS""})
+	def PRFT_LSS(self):
+		return self.ENTTY_RL.PRFT_LSS
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_ENTTY_RL__ENTTY_RL_TYP,,GEN,FREEBIRD,Populate Entity role type (ENTTY_RL_TYP) for the F_40_01_ENTTY_RL slice in report F 40.01,ENTTY_RL_TYP,Populate Entity role type (ENTTY_RL_TYP) for the F_40_01_ENTTY_RL slice in report F 40.01,"	@lineage(dependencies={""ENTTY_RL.ENTTY_RL_TYP""})
+	def ENTTY_RL_TYP(self):
+		return self.ENTTY_RL.ENTTY_RL_TYP
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_PRTY__NM_ENTTY,,GEN,FREEBIRD,Populate Name (NM_ENTTY) for the F_40_01_PRTY slice in report F 40.01,NM_ENTTY,Populate Name (NM_ENTTY) for the F_40_01_PRTY slice in report F 40.01,"	@lineage(dependencies={""PRTY.NM_ENTTY""})
+	def NM_ENTTY(self):
+		return self.PRTY.NM_ENTTY
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_PRTY__CNTRY_CD,,GEN,FREEBIRD,Populate Country code (CNTRY_CD) for the F_40_01_PRTY slice in report F 40.01,CNTRY_CD,Populate Country code (CNTRY_CD) for the F_40_01_PRTY slice in report F 40.01,"	@lineage(dependencies={""PRTY.CNTRY_CD""})
+	def CNTRY_CD(self):
+		return self.PRTY.CNTRY_CD
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_PRTY__INSTTTNL_SCTR,,GEN,FREEBIRD,Populate Institutional sector (INSTTTNL_SCTR) for the F_40_01_PRTY slice in report F 40.01,INSTTTNL_SCTR,Populate Institutional sector (INSTTTNL_SCTR) for the F_40_01_PRTY slice in report F 40.01,"	@lineage(dependencies={""PRTY.INSTTTNL_SCTR""})
+	def INSTTTNL_SCTR(self):
+		return self.PRTY.INSTTTNL_SCTR
+",,,
+BIRD_EX_VALUE__F_40.01_OL__F_40_01_PRTY__ECNMC_ACTVTY_V2,,GEN,FREEBIRD,Populate Economic Activity (NACE revision 2.1) (ECNMC_ACTVTY_V2) for the F_40_01_PRTY slice in report F 40.01,ECNMC_ACTVTY_V2,Populate Economic Activity (NACE revision 2.1) (ECNMC_ACTVTY_V2) for the F_40_01_PRTY slice in report F 40.01,"	@lineage(dependencies={""PRTY.ECNMC_ACTVTY_V2""})
+	def ECNMC_ACTVTY_V2(self):
+		return self.PRTY.ECNMC_ACTVTY_V2
+",,,
+BIRD_EX_AGGREGATE__F_40.01_R****_C0050_OL__SHR_CPTL,,GEN,FREEBIRD,"Aggregate Share capital (SHR_CPTL) for datapoint row ****, column 0050 (F 40.01)",metric_value,"Aggregate Share capital (SHR_CPTL) for datapoint row ****, column 0050 (F 40.01)","	@lineage(dependencies={""F_40_01_ENTTY_RL.SHR_CPTL""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_40_01_OLs:
+			value = item.SHR_CPTL()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_40.01_R****_C0060_OL__EQTY,,GEN,FREEBIRD,"Aggregate Equity (EQTY) for datapoint row ****, column 0060 (F 40.01)",metric_value,"Aggregate Equity (EQTY) for datapoint row ****, column 0060 (F 40.01)","	@lineage(dependencies={""F_40_01_ENTTY_RL.EQTY""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_40_01_OLs:
+			value = item.EQTY()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_40.01_R****_C0070_OL__TTL_ASSTS,,GEN,FREEBIRD,"Aggregate Total assets (TTL_ASSTS) for datapoint row ****, column 0070 (F 40.01)",metric_value,"Aggregate Total assets (TTL_ASSTS) for datapoint row ****, column 0070 (F 40.01)","	@lineage(dependencies={""F_40_01_ENTTY_RL.TTL_ASSTS""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_40_01_OLs:
+			value = item.TTL_ASSTS()
+			if value is not None:
+				total += value
+		return total
+",,,
+BIRD_EX_AGGREGATE__F_40.01_R****_C0080_OL__PRFT_LSS,,GEN,FREEBIRD,"Aggregate Profit (loss) (PRFT_LSS) for datapoint row ****, column 0080 (F 40.01)",metric_value,"Aggregate Profit (loss) (PRFT_LSS) for datapoint row ****, column 0080 (F 40.01)","	@lineage(dependencies={""F_40_01_ENTTY_RL.PRFT_LSS""})
+	def metric_value(self):
+		total = 0
+		# Sum from filtered items collected in calc_referenced_items;
+		# a NULL amount adds nothing, as in SQL's SUM
+		for item in self.F_40_01_OLs:
+			value = item.PRFT_LSS()
+			if value is not None:
+				total += value
+		return total
+",,,

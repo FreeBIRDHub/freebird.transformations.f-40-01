@@ -1,0 +1,126 @@
+LOGICAL_TRANSFORMATION_RULE_ID,MAINTENANCE_AGENCY_ID,ALGORITHM,DESCRIPTION,DOCUMENT_URL,ANNEX,LOGICAL_TRANSFORMATION_RULE_TYPE,VALID_FROM,VALID_TO
+TR_F_40.01_OL,FREEBIRD,R_F_40.01,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0011_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0011,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0015_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0015,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0025_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0025,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0031_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0031,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0040_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0040,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0050_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0050,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0060_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0060,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0070_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0070,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0080_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0080,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0090_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0090,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0095_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0095,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0100_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0100,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0110_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0110,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0120_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0120,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0130_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0130,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0140_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0140,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0150_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0150,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0160_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0160,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0170_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0170,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0180_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0180,,,,,2026-03-01,9999-12-31
+TR_F_40.01_R****_C0190_OL,FREEBIRD,R_F_40.01_ALL;R_F_40.01_R****;R_F_40.01_C0190,,,,,2026-03-01,9999-12-31
+BIRD_EX_F_40.01_OL__F_40_01_ENTTY_RL,FREEBIRD,"	@lineage(dependencies={""ENTTY_RL.thePRTY"", ""PRTY.RPRTNG_AGNT_ID"", ""PRTY.ULTMT_PRNT_UNDRT_PRTY_ID""})
+	def calc_F_40_01_ENTTY_RLs(self) :
+		items = [] # F_40_01_ENTTY_RL[
+		# Written from the join configuration of FINREP_REF: main table ENTTY_RL.
+		# Its rows are those its selection holds for: PRTY.ULTMT_PRNT_UNDRT_PRTY_ID = PRTY.RPRTNG_AGNT_ID.
+		for entty_rl in self.ENTTY_RL_Table or []:
+			prty = entty_rl.thePRTY
+			if prty is None:
+				continue
+			if not ((prty.ULTMT_PRNT_UNDRT_PRTY_ID == prty.RPRTNG_AGNT_ID)):
+				continue
+			newItem = F_40_01_ENTTY_RL()
+			newItem.ENTTY_RL = entty_rl
+			items.append(newItem)
+		return items
+",Create rows for report F_40.01_OL; join F_40_01_ENTTY_RL,,,GEN,,
+BIRD_EX_F_40.01_OL__F_40_01_PRTY,FREEBIRD,"	@lineage(dependencies={""PRTY.RPRTNG_AGNT_ID"", ""PRTY.ULTMT_PRNT_UNDRT_PRTY_ID""})
+	def calc_F_40_01_PRTYs(self) :
+		items = [] # F_40_01_PRTY[
+		# Written from the join configuration of FINREP_REF: main table PRTY.
+		# Its rows are those its selection holds for: PRTY.ULTMT_PRNT_UNDRT_PRTY_ID = PRTY.RPRTNG_AGNT_ID.
+		for prty in self.PRTY_Table or []:
+			if not ((prty.ULTMT_PRNT_UNDRT_PRTY_ID == prty.RPRTNG_AGNT_ID)):
+				continue
+			newItem = F_40_01_PRTY()
+			newItem.PRTY = prty
+			items.append(newItem)
+		return items
+",Create rows for report F_40.01_OL; join F_40_01_PRTY,,,GEN,,
+BIRD_EX_F_40.01_R****_C0025_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric NTNL_CD holds no number (its domain STRNG is of type string), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0025_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0031_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric NM_ENTTY holds no number (its domain STRNG is of type string), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0031_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0040_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric DT_ENTRY holds no number (its domain DT is of type date), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0040_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0050_OL__F_40_01_ENTTY_RL,FREEBIRD,"@lineage(dependencies=[])
+def calc_referenced_items__F_40_01_ENTTY_RL(self):
+    if self.F_40_01_OL_F_40_01_ENTTY_RL_Table is not None:
+        items = self.F_40_01_OL_F_40_01_ENTTY_RL_Table.F_40_01_ENTTY_RLs
+        for item in items:
+            filter_passed = True
+            if filter_passed:
+                self.F_40_01_OLs.append(item)
+",Select F_40_01_ENTTY_RL rows for datapoint F_40.01_R****_C0050_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0060_OL__F_40_01_ENTTY_RL,FREEBIRD,"@lineage(dependencies=[])
+def calc_referenced_items__F_40_01_ENTTY_RL(self):
+    if self.F_40_01_OL_F_40_01_ENTTY_RL_Table is not None:
+        items = self.F_40_01_OL_F_40_01_ENTTY_RL_Table.F_40_01_ENTTY_RLs
+        for item in items:
+            filter_passed = True
+            if filter_passed:
+                self.F_40_01_OLs.append(item)
+",Select F_40_01_ENTTY_RL rows for datapoint F_40.01_R****_C0060_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0070_OL__F_40_01_ENTTY_RL,FREEBIRD,"@lineage(dependencies=[])
+def calc_referenced_items__F_40_01_ENTTY_RL(self):
+    if self.F_40_01_OL_F_40_01_ENTTY_RL_Table is not None:
+        items = self.F_40_01_OL_F_40_01_ENTTY_RL_Table.F_40_01_ENTTY_RLs
+        for item in items:
+            filter_passed = True
+            if filter_passed:
+                self.F_40_01_OLs.append(item)
+",Select F_40_01_ENTTY_RL rows for datapoint F_40.01_R****_C0070_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0080_OL__F_40_01_ENTTY_RL,FREEBIRD,"@lineage(dependencies=[])
+def calc_referenced_items__F_40_01_ENTTY_RL(self):
+    if self.F_40_01_OL_F_40_01_ENTTY_RL_Table is not None:
+        items = self.F_40_01_OL_F_40_01_ENTTY_RL_Table.F_40_01_ENTTY_RLs
+        for item in items:
+            filter_passed = True
+            if filter_passed:
+                self.F_40_01_OLs.append(item)
+",Select F_40_01_ENTTY_RL rows for datapoint F_40.01_R****_C0080_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0090_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric CNTRY_CD holds no number (its domain GGRPHCL_ARS is of type string(20)), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0090_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0095_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric INSTTTNL_SCTR holds no number (its domain INSTTTNL_SCTR is of type string(20)), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0095_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0100_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric ECNMC_ACTVTY_V2 holds no number (its domain ECNMC_ACTVTY_V2 is of type string(20)), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0100_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0130_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric ENTTY_RL_TYP holds no number (its domain ENTTY_RL_TYP is of type String), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0130_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0140_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric ACCNTNG_TRTMNT_IFRS holds no number (its domain CNSLDTN_MTHD is of type String), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0140_OL,,,GEN,,
+BIRD_EX_F_40.01_R****_C0150_OL,FREEBIRD,"	@lineage(dependencies={})
+	def calc_referenced_items(self):
+		raise NotImplementedError('The metric ACCNTNG_TRTMNT_CRR holds no number (its domain CNSLDTN_MTHD is of type String), so this cell cannot sum it.')
+",Unavailable data point F_40.01_R****_C0150_OL,,,GEN,,
+BIRD_EX_F_40.01_OL__F_40_01_OTHR_PRTY_ID,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
+BIRD_EX_F_40.01_OL__F_40_01_PRTY_CD,FREEBIRD,,Join structure; algorithm supplied by the executable implementation.,,,GEN,,
